@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masingita Accounting | Professional Accounting & Tax Services</title>
+  <meta name="description" content="Masingita Accounting provides expert accounting, tax, auditing, payroll, and consulting services for businesses in Centurion and across South Africa.">
+  <meta name="keywords" content="Accounting, Tax Services, Auditing, Payroll, Consulting, Centurion, South Africa, Masingita Accounting">
+  <meta name="robots" content="index, follow">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #0d3b66;
+      --secondary-color: #1d6fa5;
+      --accent-color: #2a9d8f;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --gray-color: #6c757d;
+      --light-gray: #e9ecef;
+      --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      color: var(--dark-color);
+      line-height: 1.6;
+      background-color: var(--light-color);
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3, h4, h5 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      padding: 25px 0;
+      box-shadow: var(--box-shadow);
+    }
+    
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-container img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      margin-right: 15px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(42, 157, 143, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(42, 157, 143, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(42, 157, 143, 0);
+      }
+    }
+    
+    .brand-text h1 {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+      color: white;
+    }
+    
+    .brand-text p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+    
+    /* Navigation */
+    nav {
+      background-color: white;
+      box-shadow: var(--box-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: center;
+    }
+    
+    nav a {
+      color: var(--primary-color);
+      text-decoration: none;
+      padding: 18px 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    nav a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background-color: var(--accent-color);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+    
+    nav a:hover {
+      color: var(--accent-color);
+    }
+    
+    nav a:hover:after {
+      width: 80%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(13, 59, 102, 0.8), rgba(13, 59, 102, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+    
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: white;
+      animation: fadeInDown 1s ease-out;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Glass effect elements */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      color: white;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeIn 1.5s ease-out 0.5s both;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Section Styles */
+    section {
+      padding: 80px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-header h2 {
+      font-size: 2.2rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+    
+    .section-header h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent-color);
+      animation: scaleIn 0.5s ease-out 0.5s both;
+    }
+    
+    @keyframes scaleIn {
+      from {
+        width: 0;
+      }
+      to {
+        width: 80px;
+      }
+    }
+    
+    /* Services Section */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      text-align: center;
+      padding: 30px 25px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .service-card.animate {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .service-card:nth-child(1) { animation-delay: 0.1s; }
+    .service-card:nth-child(2) { animation-delay: 0.2s; }
+    .service-card:nth-child(3) { animation-delay: 0.3s; }
+    .service-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      background-color: var(--light-gray);
+      border-radius: 50%;
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+    
+    .service-card:hover .service-icon {
+      background-color: var(--accent-color);
+      color: white;
+      transform: rotateY(180deg);
+    }
+    
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+    
+    /* Process Section */
+    .process {
+      background-color: var(--light-gray);
+    }
+    
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      counter-reset: step-counter;
+    }
+    
+    .process-step {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: var(--box-shadow);
+      position: relative;
+      padding-top: 50px;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .process-step.animate {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .process-step:nth-child(1) { animation-delay: 0.1s; }
+    .process-step:nth-child(2) { animation-delay: 0.2s; }
+    .process-step:nth-child(3) { animation-delay: 0.3s; }
+    
+    .process-step:hover {
+      transform: translateY(-5px);
+    }
+    
+    .process-step:before {
+      counter-increment: step-counter;
+      content: counter(step-counter);
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    
+    .process-step:hover:before {
+      transform: translateX(-50%) scale(1.1);
+    }
+    
+    .process-step h4 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    /* Contact Section */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .contact-item {
+      text-align: center;
+      padding: 25px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .contact-item.animate {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .contact-item:nth-child(1) { animation-delay: 0.1s; }
+    .contact-item:nth-child(2) { animation-delay: 0.2s; }
+    .contact-item:nth-child(3) { animation-delay: 0.3s; }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .contact-icon {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+      transition: var(--transition);
+    }
+    
+    .contact-item:hover .contact-icon {
+      transform: scale(1.2);
+    }
+    
+    .contact-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    .contact-item a {
+      color: var(--dark-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .contact-item a:hover {
+      color: var(--accent-color);
+    }
+    
+    /* Map Section */
+    .map-container {
+      margin-top: 40px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    
+    .map-container.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 40px 0 20px;
+    }
+    
+    .footer-content {
+      text-align: center;
+    }
+    
+    .footer-content p {
+      margin-bottom: 20px;
+    }
+    
+    .footer-content a {
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-content a:hover {
+      color: var(--accent-color);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .logo-container {
+        margin-bottom: 15px;
+        justify-content: center;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      nav a {
+        padding: 12px 15px;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .glass-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo-container">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipOOXkauRJl_59n6go19dN-nFUQ_NzY-nP1q1aM7=s680-w680-h510-rw" alt="Masingita Accounting Logo">
+        <div class="brand-text">
+          <h1>Masingita Accounting</h1>
+          <p>Professional Financial Solutions</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <a href="#services">Services</a>
+      <a href="#process">Our Process</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#location">Location</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="glass-card">
+        <h2>Expert Accounting & Tax Services</h2>
+        <p>Helping businesses in Centurion and across South Africa achieve financial clarity and compliance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <p>Comprehensive financial solutions tailored to your business needs</p>
+      </div>
+      
+      <div class="services">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Accounting Services</h3>
+          <p>Comprehensive bookkeeping and financial reporting tailored to your business needs.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-receipt"></i>
+          </div>
+          <h3>Tax Services</h3>
+          <p>Tax planning and returns handled by skilled professionals to ensure compliance.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Auditing & Compliance</h3>
+          <p>Independent audits and compliance checks to mitigate business risks.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-money-check"></i>
+          </div>
+          <h3>Payroll Services</h3>
+          <p>Accurate payroll processing and HR support tailored to your company.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" class="process">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Process</h2>
+        <p>How we deliver exceptional financial services</p>
+      </div>
+      
+      <div class="process-steps">
+        <div class="process-step">
+          <h4>Consultation</h4>
+          <p>Understand your business and accounting needs to provide tailored solutions.</p>
+        </div>
+        
+        <div class="process-step">
+          <h4>Implementation</h4>
+          <p>Set up systems and processes that optimize accounting efficiency.</p>
+        </div>
+        
+        <div class="process-step">
+          <h4>Ongoing Support</h4>
+          <p>Work closely with your team for continuous financial and business growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Get in touch with our professional team</p>
+      </div>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3>Phone</h3>
+          <p><a href="tel:0697403950">069 740 3950</a></p>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>Email</h3>
+          <p><a href="mailto:info@masingita.co.za">info@masingita.co.za</a></p>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h3>Service Area</h3>
+          <p>Centurion & Surrounding Areas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Location</h2>
+        <p>Visit our office in Centurion</p>
+      </div>
+      
+      <p style="text-align: center; margin-bottom: 20px;">
+        Buckthorn Street, Summerfield Estate, Centurion, 0187
+      </p>
+      
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3583.987433935858!2d28.000000!3d-25.750000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95XXXXXX!2sMasingita%20Accounting!5e0!3m2!1sen!2sza!4v1695041419372!5m2!1sen!2sza" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>© 2025 Masingita Accounting | All Rights Reserved</p>
+        <p>Website by <a href="https://localbusinesswebdesigner.github.io/" target="_blank">LocalBusinessWebDesign</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('section');
+      const serviceCards = document.querySelectorAll('.service-card');
+      const processSteps = document.querySelectorAll('.process-step');
+      const contactItems = document.querySelectorAll('.contact-item');
+      const mapContainer = document.querySelector('.map-container');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // Animate service cards
+            if (entry.target.id === 'services') {
+              serviceCards.forEach(card => {
+                card.classList.add('animate');
+              });
+            }
+            
+            // Animate process steps
+            if (entry.target.id === 'process') {
+              processSteps.forEach(step => {
+                step.classList.add('animate');
+              });
+            }
+            
+            // Animate contact items
+            if (entry.target.id === 'contact') {
+              contactItems.forEach(item => {
+                item.classList.add('animate');
+              });
+            }
+            
+            // Animate map container
+            if (entry.target.id === 'location') {
+              mapContainer.classList.add('animate');
+            }
+          }
+        });
+      }, {
+        threshold: 0.1
+      });
+      
+      sections.forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+</body>
+</html>
